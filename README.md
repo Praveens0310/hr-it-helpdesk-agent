@@ -50,7 +50,7 @@ An enterprise-grade, agentic HR & IT Helpdesk Assistant built with Python, LangG
 
 1. **Clone Repo & Configure Environment**:
    ```bash
-   git clone https://github.com/your-username/hr-it-helpdesk-agent.git
+   git clone https://github.com/Praveens0310/hr-it-helpdesk-agent.git
    cd hr-it-helpdesk-agent
    cp .env.example .env
    # Add your OPENAI_API_KEY in .env
