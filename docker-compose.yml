@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: helpdesk_postgres
+    environment:
+      POSTGRES_USER: helpdesk_user
+      POSTGRES_PASSWORD: securepassword123
+      POSTGRES_DB: helpdesk_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./data/seed.sql:/docker-entrypoint-initdb.d/seed.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U helpdesk_user -d helpdesk_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  helpdesk-agent:
+    build: .
+    container_name: hr_it_helpdesk_agent
+    environment:
+      - DATABASE_URL=postgresql://helpdesk_user:securepassword123@postgres:5432/helpdesk_db
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./src:/app/src
+      - ./data:/app/data
