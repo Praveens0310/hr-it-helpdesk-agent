@@ -1,6 +1,6 @@
 # HR/IT Helpdesk Agent 🤖🛡️🎙️
 
-An enterprise-grade, agentic HR & IT Helpdesk Assistant built with Python, LangGraph/Agentic routing, Model Context Protocol (MCP) Postgres integration, Policy RAG, robust Guardrails, and Voice (STT/TTS) capabilities.
+A prototype, agentic HR & IT Helpdesk Assistant built with Python, LangGraph/Agentic routing, Model Context Protocol (MCP) Postgres integration, Policy RAG, robust Guardrails, and Voice (STT/TTS) capabilities.
 
 ---
 
